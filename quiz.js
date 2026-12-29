@@ -127,3 +127,18 @@ function restartQuiz() {
   document.getElementById("quizPage").classList.add("hide");
   document.getElementById("startPage").classList.remove("hide");
 }
+
+
+// Mobile menu toggle
+document.addEventListener("DOMContentLoaded", function () {
+  const toggleBtn = document.getElementById("nav-toggle");
+  const navMenu = document.getElementById("nav-menu");
+  if (toggleBtn && navMenu) {
+    toggleBtn.addEventListener("click", function () {
+      const open = navMenu.classList.toggle("open");
+      toggleBtn.setAttribute("aria-expanded", String(open));
+    });
+  }
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+});

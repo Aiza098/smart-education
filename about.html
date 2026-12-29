@@ -9,17 +9,17 @@
 </head>
 <body>
   <header class="navbar">
-    <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
-    <nav aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="index.html">Dashboard</a>
-      <a href="courses.html">Courses</a>
-      <a href="materials.html">Materials</a>
-      <a href="quiz.html">Quizzes</a>
-      <a href="progress.html">Progress</a>
-      <a href="index.html" class="active">About</a>
-    </nav>
-  </header>
+  <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="materials.html">Materials</a>
+    <a href="quiz.html">Quizzes</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+</header>
 
   <main class="container">
     <section class="welcome">
@@ -46,10 +46,31 @@
   </main>
 
   <footer class="footer">
-    <div class="footer-bottom">
-      <p>© 2026 Smart Education. College final project by a team of 6.</p>
-      <button type="button" onclick="window.location.href='index.html'">Back to Dashboard</button>
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
     </div>
-  </footer>
+    <div>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
 </body>
 </html>

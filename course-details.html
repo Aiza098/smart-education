@@ -5,26 +5,21 @@
   <title>Course Details | Smart Education</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="courses.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-  <header class="site-header" id="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="logo" href="courses.html">
-        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#7C3AED"/><path d="M20 11 6 17l14 6 14-6zM12 22v5c4 4 12 4 16 0v-5l-8 4z" fill="#fff"/></svg>
-        <span>Smart Education</span>
-      </a>
-      <button class="nav-toggle" id="nav-toggle" type="button">Menu</button>
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="index.html">Dashboard</a></li>
-        <li><a href="courses.html" aria-current="page">Courses</a></li>
-        <li><a href="materials.html">Materials</a></li>
-        <li><a href="quiz.html">Quizzes</a></li>
-        <li><a href="progress.html">Progress</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
-  </header>
+  <header class="navbar">
+  <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html" class="active">Courses</a>
+    <a href="materials.html">Materials</a>
+    <a href="quiz.html">Quizzes</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+</header>
 
   <main class="ol-page">
     <section class="ol-hero">
@@ -64,9 +59,33 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-bottom">&copy; <span id="current-year">2026</span> Smart Education. College final project by a team of 6.</div>
-  </footer>
+  <footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
 
   <script src="courses.js"></script>
   <script>

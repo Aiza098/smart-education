@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | Smart Education</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body id="home">
+<header class="navbar">
+  <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="dashboard.html" class="active">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a href="materials.html">Materials</a>
+    <a href="quiz.html">Quizzes</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+</header>
+<main class="container" id="dashboard">
+  <section class="welcome">
+    <div>
+      <h1 id="welcomeTitle">Welcome back, Student! 👋</h1>
+      <p>Here's an overview of your learning journey.</p>
+    </div>
+    <button class="profile-btn" id="profileButton"><i class="fas fa-user-circle"></i> My Profile</button>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card"><i class="fas fa-book-open purple"></i><h2 id="statEnrolled">00</h2><p>Enrolled Courses</p></div>
+    <div class="stat-card"><i class="fas fa-check-circle green"></i><h2 id="statCompleted">00</h2><p>Completed Lessons</p></div>
+    <div class="stat-card"><i class="fas fa-tasks orange"></i><h2 id="statPending">00</h2><p>Pending Tasks</p></div>
+    <div class="stat-card"><i class="fas fa-trophy blue"></i><h2 id="statScore">0%</h2><p>Average Score</p></div>
+  </section>
+
+  <section class="section" id="courses">
+    <h2>My Courses</h2>
+    <p class="subtitle">Continue learning where you left off.</p>
+    <div class="course-grid" id="dashboardCoursesGrid"></div>
+  </section>
+
+  <section class="section" id="progress">
+    <h2>Learning Progress</h2>
+    <p class="subtitle">Actual time you spent studying lessons and taking quizzes.</p>
+    <div class="learning-card">
+      <div class="learning-header">
+        <div>
+          <h3>Weekly Activity</h3>
+          <p>Recorded live in minutes as you learn</p>
+        </div>
+        <h2 id="totalTimeText">0 min</h2>
+      </div>
+      <div class="chart" id="weeklyChart">
+        <div class="chart-item"><div class="bar" id="barMon" style="height:4%"></div><span>Mon</span></div>
+        <div class="chart-item"><div class="bar" id="barTue" style="height:4%"></div><span>Tue</span></div>
+        <div class="chart-item"><div class="bar" id="barWed" style="height:4%"></div><span>Wed</span></div>
+        <div class="chart-item"><div class="bar" id="barThu" style="height:4%"></div><span>Thu</span></div>
+        <div class="chart-item"><div class="bar" id="barFri" style="height:4%"></div><span>Fri</span></div>
+        <div class="chart-item"><div class="bar" id="barSat" style="height:4%"></div><span>Sat</span></div>
+        <div class="chart-item"><div class="bar" id="barSun" style="height:4%"></div><span>Sun</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Upcoming Assignments</h2>
+    <div id="assignmentsContainer"></div>
+  </section>
+
+  <section class="section">
+    <h2>Recent Activities</h2>
+    <div class="activity-card" id="activitiesContainer"></div>
+  </section>
+
+  <section class="section" id="faq">
+    <h2>Common Questions</h2>
+    <details class="faq-item">
+      <summary>Why is my study time showing 0 min right now? <span>+</span></summary>
+      <p>The timer only counts real minutes you spend inside a course lesson or a quiz. Just clicking a checkbox won't add fake hours.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I start a course and see it here? <span>+</span></summary>
+      <p>Open the Courses tab, pick any subject, and hit Enroll Now. It will show up right under My Courses on this dashboard.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does every course have its own quiz? <span>+</span></summary>
+      <p>Yes. On the Quizzes page you can choose the subject you are studying (Web Dev, Python, Machine Learning, UI/UX, or C++) and attempt questions for that topic.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Will my progress disappear if I refresh the page? <span>+</span></summary>
+      <p>No, everything is saved in your browser's local storage so your name, lessons, study minutes, and quiz scores stay there until you clear browser data.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div>
+      <h3><i class="fas fa-graduation-cap"></i> Smart Education</h3>
+      <p>Courses, study materials, quizzes and<br>progress tracking in one place.</p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+    </div>
+    <div>
+      <h3>Project</h3>
+      <a href="about.html">About</a>
+      <a href="index.html#faq">Common Questions</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Smart Education. College final project by a team of 6.</p>
+    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top ↑</button>
+  </div>
+</footer>
+
+<script src="courses.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

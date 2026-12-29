@@ -1,18 +1,6 @@
-Smart Education (Flat Structure v5 - Ready for GitHub Pages)
-============================================================
+Smart Education (Flat Structure v8 - Fixed Navbar Styling on Courses & Quizzes)
+=================================================================================
 
-All HTML, CSS, and JS files are directly in this single folder (no nested subfolders).
-
-Files:
-- index.html (Dashboard / Home)
-- dashboard.css, dashboard.js
-- student-profile.html, student-profile.css
-- courses.html, course-details.html, courses.css, courses.js
-- materials.html
-- quiz.html, quiz.css, quiz.js
-- progress.html
-- about.html
-
-How to deploy on GitHub Pages:
-1. Upload all these files directly to your GitHub repository root.
-2. Go to Settings -> Pages -> Branch: main, Folder: /(root) -> Save.
+Changes in v8:
+- Added dashboard.css to quiz.html so the top navbar, logo badge, and navigation links match Dashboard and Home.
+- Scoped and fixed .navbar CSS in courses.css and quiz.css so nav links stay horizontal, styled, and properly aligned on all pages.
