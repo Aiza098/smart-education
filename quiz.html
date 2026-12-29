@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes | Smart Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#7C3AED"/><path d="M20 11 6 17l14 6 14-6zM12 22v5c4 4 12 4 16 0v-5l-8 4z" fill="#fff"/></svg>
+        <span>Smart Education</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="index.html" aria-current="page">Quizzes</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="quiz-container">
+    <section id="startPage" class="quiz-box">
+      <h1>Choose a Subject Quiz</h1>
+      <p>Select your subject and test your understanding with topic-specific questions.</p>
+      <div style="margin:18px 0;">
+        <label for="subjectSelect" style="font-weight:600;color:#1e3a8a;display:block;margin-bottom:8px;">Subject</label>
+        <select id="subjectSelect" style="width:100%;padding:12px;border-radius:8px;border:1px solid #cbd5e1;font:inherit;">
+          <option value="Web Dev">Web Development (HTML/CSS/JS)</option>
+          <option value="Data Science">Python for Data Science</option>
+          <option value="AI & ML">Machine Learning Essentials</option>
+          <option value="Design">UI/UX Design Principles</option>
+          <option value="Programming">Problem Solving in C++</option>
+        </select>
+      </div>
+      <div class="quiz-info">
+        <p><strong>Questions:</strong> 4</p>
+        <p><strong>Time Limit:</strong> 60 Seconds</p>
+      </div>
+      <button class="quiz-button" type="button" onclick="startQuiz()">Start Quiz</button>
+    </section>
+
+    <section id="quizPage" class="quiz-box hide" aria-live="polite">
+      <div class="quiz-top"><p id="questionNumber">Question 1 of 4</p><p id="timer">Time: 60 sec</p></div>
+      <div class="quiz-progress"><div id="progressBar"></div></div>
+      <h2 id="questionText"></h2>
+      <div id="options"></div>
+      <div class="quiz-button-group">
+        <button class="quiz-button secondary-button" id="previousButton" type="button" onclick="previousQuestion()">Previous</button>
+        <button class="quiz-button" type="button" onclick="nextQuestion()">Next</button>
+        <button class="quiz-button submit-button" type="button" onclick="submitQuiz()">Submit Quiz</button>
+      </div>
+    </section>
+
+    <section id="resultPage" class="quiz-box hide">
+      <h1>Quiz Completed!</h1>
+      <h2 id="scoreText">0 / 4</h2>
+      <p id="percentageText"></p>
+      <div class="result-details"><p id="correctText"></p><p id="wrongText"></p></div>
+      <h3>Answer Review</h3>
+      <div id="answerReview"></div>
+      <button class="quiz-button" type="button" onclick="restartQuiz()">Try Another Subject</button>
+      <a href="progress.html" class="quiz-button secondary-button" style="text-decoration:none;display:inline-block;">View Progress</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">&copy; <span id="current-year">2026</span> Smart Education. College final project by a team of 6.</div>
+  </footer>
+
+  <script src="quiz.js"></script>
+</body>
+</html>

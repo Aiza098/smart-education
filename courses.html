@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | Smart Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="courses.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="courses.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#7C3AED"/><path d="M20 11 6 17l14 6 14-6zM12 22v5c4 4 12 4 16 0v-5l-8 4z" fill="#fff"/></svg>
+        <span>Smart Education</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="courses.html" aria-current="page">Courses</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="quiz.html">Quizzes</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="ol-page">
+    <section class="ol-hero">
+      <div class="ol-container">
+        <h1 class="ol-hero-title">Explore Online Courses</h1>
+        <p class="ol-hero-subtitle">Browse curated courses, filter by category, and start learning at your own pace.</p>
+        <div class="ol-search-wrap"><input type="text" id="olSearchInput" class="ol-search-input" placeholder="Search courses, topics, or instructors..." /></div>
+      </div>
+    </section>
+
+    <section class="ol-container">
+      <div class="ol-filters">
+        <button class="ol-filter-btn ol-active" data-category="All">All</button>
+        <button class="ol-filter-btn" data-category="Web Dev">Web Dev</button>
+        <button class="ol-filter-btn" data-category="Data Science">Data Science</button>
+        <button class="ol-filter-btn" data-category="AI & ML">AI & ML</button>
+        <button class="ol-filter-btn" data-category="Design">Design</button>
+        <button class="ol-filter-btn" data-category="Programming">Programming</button>
+      </div>
+      <p id="olResultsCount" class="ol-results-count"></p>
+      <div id="olCourseGrid" class="ol-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">&copy; <span id="current-year">2026</span> Smart Education. College final project by a team of 6.</div>
+  </footer>
+  <script src="courses.js"></script>
+</body>
+</html>

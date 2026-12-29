@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Details | Smart Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="courses.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="logo" href="courses.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#7C3AED"/><path d="M20 11 6 17l14 6 14-6zM12 22v5c4 4 12 4 16 0v-5l-8 4z" fill="#fff"/></svg>
+        <span>Smart Education</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="courses.html" aria-current="page">Courses</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="quiz.html">Quizzes</a></li>
+        <li><a href="progress.html">Progress</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="ol-page">
+    <section class="ol-hero">
+      <div class="ol-container">
+        <a href="courses.html" class="ol-btn ol-btn-secondary" style="margin-bottom: 14px;">← Back to All Courses</a>
+        <div><span id="olDetailCategory" class="ol-card-banner" style="display:inline-flex;border-radius:999px;padding:6px 14px;"></span></div>
+        <h1 id="olDetailTitle" class="ol-hero-title" style="margin-top: 12px;"></h1>
+        <p id="olDetailSubtitle" class="ol-hero-subtitle"></p>
+      </div>
+    </section>
+
+    <section class="ol-container">
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:22px;align-items:start;">
+        <div class="ol-card">
+          <div class="ol-card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <h2 class="ol-card-title" style="margin:0;">Course Lessons</h2>
+              <span id="liveStudyTimer" style="font-size:0.85rem;font-weight:600;color:#7B3FE4;">Study session: 0 min</span>
+            </div>
+            <div id="olSyllabusList" style="margin-top:16px;"></div>
+            <p id="lessonProgressMsg" style="font-size:0.88rem;color:#5B647A;margin-top:8px;"></p>
+          </div>
+        </div>
+
+        <div class="ol-card">
+          <div class="ol-card-body">
+            <h2 class="ol-card-title">Course Summary</h2>
+            <p class="ol-card-meta"><span>Instructor</span><strong id="olDetailInstructor"></strong></p>
+            <p class="ol-card-meta"><span>Duration</span><strong id="olDetailDuration"></strong></p>
+            <p class="ol-card-meta"><span>Rating</span><strong id="olDetailRating"></strong></p>
+            <button id="olDetailEnrollBtn" class="ol-btn ol-btn-primary" type="button" style="width:100%;">Enroll Now</button>
+            <a id="takeCourseQuizBtn" class="ol-btn ol-btn-secondary" href="quiz.html" style="width:100%;margin-top:10px;">Take Subject Quiz</a>
+            <p id="olEnrollMsg" style="font-size:0.9rem;margin-top:12px;text-align:center;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">&copy; <span id="current-year">2026</span> Smart Education. College final project by a team of 6.</div>
+  </footer>
+
+  <script src="courses.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get("id")) || 1;
+      const course = (window.OL_COURSES || []).find((c) => c.id === id) || (window.OL_COURSES && window.OL_COURSES[0]);
+      if (!course) return;
+
+      document.getElementById("olDetailCategory").textContent = course.category;
+      document.getElementById("olDetailTitle").textContent = course.title;
+      document.getElementById("olDetailSubtitle").textContent = course.desc;
+      document.getElementById("olDetailInstructor").textContent = course.instructor;
+      document.getElementById("olDetailDuration").textContent = course.duration;
+      document.getElementById("olDetailRating").textContent = "★ " + course.rating;
+      document.getElementById("takeCourseQuizBtn").href = `quiz.html?subject=${encodeURIComponent(course.category)}`;
+
+      const lessons = course.lessons || [];
+      const progressKey = "se_lesson_progress";
+      const syllabusList = document.getElementById("olSyllabusList");
+      const progressMsg = document.getElementById("lessonProgressMsg");
+
+      // Real study time tracker (adds 1 second every second while page is visible)
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const todayKey = dayNames[new Date().getDay()];
+      let sessionSec = 0;
+      const timerLabel = document.getElementById("liveStudyTimer");
+
+      setInterval(() => {
+        if (document.hidden) return;
+        sessionSec++;
+        const weekly = JSON.parse(localStorage.getItem("se_weekly_seconds") || "{}");
+        weekly[todayKey] = Number(weekly[todayKey] || 0) + 1;
+        localStorage.setItem("se_weekly_seconds", JSON.stringify(weekly));
+        const mins = Math.floor(sessionSec / 60);
+        const secs = sessionSec % 60;
+        timerLabel.textContent = mins > 0 ? `Study session: ${mins} min ${secs} sec` : `Study session: ${secs} sec`;
+      }, 1000);
+
+      function renderLessons() {
+        const allProgress = JSON.parse(localStorage.getItem(progressKey) || "{}");
+        const doneArr = Array.isArray(allProgress[course.id]) ? allProgress[course.id] : [];
+        syllabusList.innerHTML = lessons.map((item, idx) => {
+          const checked = doneArr.includes(idx) ? "checked" : "";
+          return `
+            <div class="lesson-box">
+              <label class="lesson-item">
+                <input type="checkbox" data-lesson="${idx}" ${checked}>
+                <span>${idx + 1}. ${item.title}</span>
+              </label>
+              <p class="lesson-desc">${item.content}</p>
+            </div>
+          `;
+        }).join("");
+
+        progressMsg.textContent = `Completed ${doneArr.length} of ${lessons.length} lessons.`;
+
+        syllabusList.querySelectorAll("[data-lesson]").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const enrollList = new Set(JSON.parse(localStorage.getItem("ol_enrolled") || "[]"));
+            if (!enrollList.has(course.id)) {
+              enrollList.add(course.id);
+              localStorage.setItem("ol_enrolled", JSON.stringify([...enrollList]));
+              refreshBtn();
+            }
+            const curProgress = JSON.parse(localStorage.getItem(progressKey) || "{}");
+            const curSet = new Set(Array.isArray(curProgress[course.id]) ? curProgress[course.id] : []);
+            const lIdx = Number(cb.getAttribute("data-lesson"));
+            if (cb.checked) curSet.add(lIdx);
+            else curSet.delete(lIdx);
+            curProgress[course.id] = [...curSet];
+            localStorage.setItem(progressKey, JSON.stringify(curProgress));
+            renderLessons();
+          });
+        });
+      }
+
+      const btn = document.getElementById("olDetailEnrollBtn");
+      const msg = document.getElementById("olEnrollMsg");
+      const key = "ol_enrolled";
+
+      function refreshBtn() {
+        const list = JSON.parse(localStorage.getItem(key) || "[]");
+        const enrolled = list.includes(course.id);
+        btn.textContent = enrolled ? "Enrolled" : "Enroll Now";
+        btn.className = "ol-btn " + (enrolled ? "ol-btn-enrolled" : "ol-btn-primary");
+        msg.textContent = enrolled ? "You are enrolled in this course." : "";
+      }
+
+      btn.addEventListener("click", () => {
+        const set = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
+        if (set.has(course.id)) set.delete(course.id);
+        else set.add(course.id);
+        localStorage.setItem(key, JSON.stringify([...set]));
+        refreshBtn();
+      });
+
+      refreshBtn();
+      renderLessons();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Smart Education</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="student-profile.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html">
+      <i class="fas fa-graduation-cap"></i>
+      <span>Smart Education</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="progress.html">Progress</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="profile-panel">
+      <h1>My Profile</h1>
+      <p class="subtitle">Update your personal details. Your name will appear on the Dashboard.</p>
+
+      <form id="profileForm">
+        <div>
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" required>
+        </div>
+        <div>
+          <label for="studentEmail">Email Address</label>
+          <input type="email" id="studentEmail" required>
+        </div>
+        <div>
+          <label for="studentId">Student ID / Roll No.</label>
+          <input type="text" id="studentId">
+        </div>
+        <div>
+          <label for="studentProgram">Program / Department</label>
+          <input type="text" id="studentProgram">
+        </div>
+
+        <div class="profile-actions">
+          <button type="submit" class="save-button"><i class="fas fa-save"></i> Save Profile</button>
+          <a href="index.html" class="back-link">← Back to Dashboard</a>
+        </div>
+        <p id="saveMessage"></p>
+      </form>
+
+      <div class="saved-details" id="savedDetailsBox" style="display:none;">
+        <h2>Saved Profile Information</h2>
+        <p><strong>Name:</strong> <span id="showName"></span></p>
+        <p><strong>Email:</strong> <span id="showEmail"></span></p>
+        <p><strong>Student ID:</strong> <span id="showId"></span></p>
+        <p><strong>Program:</strong> <span id="showProgram"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PROFILE_KEY = 'smartEducationStudentProfile';
+    const form = document.getElementById('profileForm');
+    const saveMsg = document.getElementById('saveMessage');
+    const savedBox = document.getElementById('savedDetailsBox');
+
+    function loadProfile() {
+      const data = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+      if (!data) return;
+      document.getElementById('studentName').value = data.name || '';
+      document.getElementById('studentEmail').value = data.email || '';
+      document.getElementById('studentId').value = data.studentId || '';
+      document.getElementById('studentProgram').value = data.program || '';
+
+      document.getElementById('showName').textContent = data.name || '-';
+      document.getElementById('showEmail').textContent = data.email || '-';
+      document.getElementById('showId').textContent = data.studentId || '-';
+      document.getElementById('showProgram').textContent = data.program || '-';
+      savedBox.style.display = 'block';
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const profile = {
+        name: document.getElementById('studentName').value.trim(),
+        email: document.getElementById('studentEmail').value.trim(),
+        studentId: document.getElementById('studentId').value.trim(),
+        program: document.getElementById('studentProgram').value.trim()
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      saveMsg.textContent = 'Profile saved successfully!';
+      loadProfile();
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>

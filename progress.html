@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress | Smart Education</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="index.html"><i class="fas fa-graduation-cap"></i><span>Smart Education</span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="materials.html">Materials</a>
+      <a href="quiz.html">Quizzes</a>
+      <a href="index.html" class="active">Progress</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <h1>Learning Progress & Quiz History</h1>
+        <p>Live overview of your enrolled courses, completed lessons, and quiz scores.</p>
+      </div>
+      <button class="profile-btn" id="resetProgressBtn" type="button" style="background:#1E3A8A;">Reset Progress</button>
+    </section>
+
+    <section class="stats">
+      <div class="stat-card"><i class="fas fa-book-open purple"></i><h2 id="pEnrolled">00</h2><p>Enrolled Courses</p></div>
+      <div class="stat-card"><i class="fas fa-check-circle green"></i><h2 id="pCompleted">00</h2><p>Completed Lessons</p></div>
+      <div class="stat-card"><i class="fas fa-clipboard-check orange"></i><h2 id="pQuizzes">00</h2><p>Quizzes Taken</p></div>
+      <div class="stat-card"><i class="fas fa-trophy blue"></i><h2 id="pAvg">0%</h2><p>Average Quiz Score</p></div>
+    </section>
+
+    <section class="section">
+      <h2>Course-wise Progress</h2>
+      <div class="course-grid" id="pCourseGrid"></div>
+    </section>
+
+    <section class="section">
+      <h2>Quiz History</h2>
+      <div class="activity-card" id="pQuizHistory"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p>© 2026 Smart Education. College final project by a team of 6.</p>
+      <button type="button" onclick="window.location.href='index.html'">Back to Dashboard</button>
+    </div>
+  </footer>
+
+  <script src="courses.js"></script>
+  <script>
+    (function () {
+      const FALLBACK_COURSES = [
+        { id: 1, title: "Web Development Fundamentals", category: "Web Dev", instructor: "Dr. Arun Kumar", lessons: [{},{},{},{}] },
+        { id: 2, title: "Python for Data Science", category: "Data Science", instructor: "Prof. Meera Nair", lessons: [{},{},{},{}] },
+        { id: 3, title: "Machine Learning Essentials", category: "AI & ML", instructor: "Dr. Karthik Raja", lessons: [{},{},{},{}] },
+        { id: 4, title: "UI/UX Design Principles", category: "Design", instructor: "Ananya Rao", lessons: [{},{},{},{}] },
+        { id: 5, title: "Problem Solving in C++", category: "Programming", instructor: "Suresh Iyer", lessons: [{},{},{},{}] }
+      ];
+
+      function safeParse(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return parsed ?? fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function renderProgress() {
+        const catalog = (Array.isArray(window.OL_COURSES) && window.OL_COURSES.length)
+          ? window.OL_COURSES
+          : FALLBACK_COURSES;
+
+        const enrolledRaw = safeParse('ol_enrolled', []);
+        const enrolledIds = Array.isArray(enrolledRaw) ? enrolledRaw.map(Number) : [];
+        const progress = safeParse('se_lesson_progress', {});
+        const quizzesRaw = safeParse('quizHistory', []);
+        const quizzes = Array.isArray(quizzesRaw) ? quizzesRaw : [];
+
+        const courses = catalog.filter(c => enrolledIds.includes(Number(c.id)));
+        let completed = 0;
+        courses.forEach(c => {
+          const arr = progress[c.id] ?? progress[String(c.id)];
+          if (Array.isArray(arr)) completed += arr.length;
+        });
+
+        const avg = quizzes.length
+          ? Math.round(quizzes.reduce((a, b) => a + (Number(b && b.score) || 0), 0) / quizzes.length)
+          : 0;
+
+        document.getElementById('pEnrolled').textContent = String(courses.length).padStart(2, '0');
+        document.getElementById('pCompleted').textContent = String(completed).padStart(2, '0');
+        document.getElementById('pQuizzes').textContent = String(quizzes.length).padStart(2, '0');
+        document.getElementById('pAvg').textContent = avg + '%';
+
+        const grid = document.getElementById('pCourseGrid');
+        if (courses.length === 0) {
+          grid.innerHTML = `<div class="course-card" style="grid-column:1/-1;text-align:center;"><h3>No Courses Enrolled</h3><p>Enroll in courses to track your progress here.</p><button type="button" onclick="window.location.href='courses.html'" style="max-width:240px;margin:10px auto 0;">Browse Courses</button></div>`;
+        } else {
+          grid.innerHTML = courses.map(c => {
+            const total = (Array.isArray(c.lessons) && c.lessons.length) ? c.lessons.length : 4;
+            const arr = progress[c.id] ?? progress[String(c.id)];
+            const done = Array.isArray(arr) ? arr.length : 0;
+            const pct = Math.min(100, Math.round((done / total) * 100));
+            return `<div class="course-card"><h3>${c.title}</h3><p>${c.category} • ${c.instructor}</p><div class="progress"><div style="width:${pct}%"></div></div><span>${pct}% (${done}/${total} lessons)</span><button type="button" onclick="window.location.href='course-details.html?id=${c.id}'">Open Course</button></div>`;
+          }).join('');
+        }
+
+        const qDiv = document.getElementById('pQuizHistory');
+        if (quizzes.length === 0) {
+          qDiv.innerHTML = `<p>No quizzes attempted yet. Visit the <a href="quiz.html" style="color:#7C3AED;font-weight:600;">Quizzes</a> page to take your first quiz!</p>`;
+        } else {
+          qDiv.innerHTML = quizzes.slice().reverse().map(q => {
+            const name = q.name || 'Subject Quiz';
+            const score = Number(q.score) || 0;
+            const status = q.status || (score >= 70 ? 'Passed' : 'Failed');
+            const date = q.date || '';
+            return `<p><i class="fas fa-star orange"></i> <strong>${name}</strong> — Score: ${score}% (${status})${date ? ' • ' + date : ''}</p>`;
+          }).join('');
+        }
+      }
+
+      document.getElementById('resetProgressBtn').addEventListener('click', function () {
+        localStorage.removeItem('ol_enrolled');
+        localStorage.removeItem('se_lesson_progress');
+        localStorage.removeItem('quizHistory');
+        localStorage.removeItem('se_weekly_seconds');
+        renderProgress();
+      });
+
+      window.addEventListener('storage', renderProgress);
+      renderProgress();
+    })();
+  </script>
+</body>
+</html>
